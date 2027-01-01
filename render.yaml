@@ -1,4 +1,4 @@
-# Render blueprint — Fake News Analyzer FastAPI backend.
+# Render blueprint — Fake News Analyzer website and API.
 # Free plan only. No paid AI services: inference runs from ml/best_model.pkl.
 #
 # Create via Render dashboard > Blueprints > "Add Blueprint Repository",
@@ -9,7 +9,7 @@ services:
     name: fake-news-analyzer-api
     runtime: python
     plan: free
-    buildCommand: pip install -r backend/requirements.txt
+    buildCommand: pip install -r backend/requirements.txt && npm ci --include=dev --prefix website && npm run build --prefix website
     startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:

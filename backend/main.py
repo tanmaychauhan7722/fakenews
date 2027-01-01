@@ -17,6 +17,7 @@ import requests
 from bs4 import BeautifulSoup
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 MODEL_PATH = Path(__file__).resolve().parent.parent / "ml" / "best_model.pkl"
@@ -334,6 +335,11 @@ def analyze(request: AnalyzeRequest):
         source_hostname=hostname or None,
         extracted_chars=len(article_text),
     )
+
+
+WEB_DIST = Path(__file__).resolve().parent.parent / "website" / "dist"
+if WEB_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="website")
 
 
 if __name__ == "__main__":
