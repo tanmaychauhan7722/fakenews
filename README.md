@@ -177,3 +177,5 @@ fetchers, and PIB Fact Check is JS-rendered with no feed; those were not
 harvestable. The 5 AFP/Reuters records that predate this pipeline are labelled
 `legacy` in `claims_research_log.md` and are exempt from the fetch-record check —
 open those links in a browser during the weekly pass.
+deplopy link
+https://fakenews-1-ljji.onrender.com
